@@ -1,0 +1,892 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Opening Screen */
+.opening-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.opening-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.heart-loader {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.heart {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #ff6b9d;
+    transform: rotate(45deg);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #ff6b9d;
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -40px;
+    left: 0;
+}
+
+.heart:after {
+    left: -40px;
+    top: 0;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: rotate(45deg) scale(1); }
+    50% { transform: rotate(45deg) scale(1.2); }
+}
+
+.opening-text {
+    color: white;
+    font-size: 24px;
+    margin-top: 30px;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Main Content */
+.main-content {
+    opacity: 0;
+    animation: fadeIn 1s ease 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Welcome Section */
+.welcome-section {
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    animation: slideDown 1s ease 0.2s backwards;
+}
+
+.welcome-quotes {
+    margin-top: 40px;
+}
+
+.quote {
+    font-size: 1.1rem;
+    font-style: italic;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    animation: slideDown 1s ease 0.4s backwards;
+}
+
+/* Story Section */
+.story-section {
+    padding: 80px 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 60px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.story-timeline {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.story-timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: rgba(255,255,255,0.3);
+    transform: translateX(-50%);
+}
+
+.story-stage {
+    position: relative;
+    margin: 80px 0;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.story-stage.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.story-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.story-stage:nth-child(even) .story-content {
+    flex-direction: row-reverse;
+}
+
+.characters {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.couple-dating .characters,
+.couple-engaged .characters {
+    gap: 20px;
+    position: relative;
+}
+
+/* Love Animation for Couple */
+.couple-dating .characters,
+.couple-engaged .characters {
+    animation: coupleTogether 4s ease-in-out infinite;
+}
+
+@keyframes coupleTogether {
+    0%, 100% {
+        gap: 20px;
+    }
+    50% {
+        gap: 5px;
+    }
+}
+
+.couple-dating .character,
+.couple-engaged .character {
+    animation: float 3s ease-in-out infinite, loveSway 3s ease-in-out infinite;
+}
+
+@keyframes loveSway {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-8px) rotate(-2deg);
+    }
+    75% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+/* Enhanced Couple Body Movements */
+.couple-love {
+    animation: coupleDance 4s ease-in-out infinite, float 3s ease-in-out infinite !important;
+}
+
+@keyframes coupleDance {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-15px) rotate(-5deg) scale(1.05);
+    }
+    50% {
+        transform: translateY(-10px) rotate(0deg) scale(1.1);
+    }
+    75% {
+        transform: translateY(-15px) rotate(5deg) scale(1.05);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+/* Character Face */
+.character-face {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.character-face::before {
+    content: '😊';
+    font-size: 30px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: facePulse 3s ease-in-out infinite;
+}
+
+@keyframes facePulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Character Arms */
+.character-body {
+    position: relative;
+}
+
+.character-arm {
+    position: absolute;
+    width: 8px;
+    height: 40px;
+    background: inherit;
+    border-radius: 4px;
+    top: 0;
+}
+
+.left-arm {
+    left: -12px;
+    transform-origin: top center;
+    animation: armSwayLeft 2s ease-in-out infinite;
+}
+
+.right-arm {
+    right: -12px;
+    transform-origin: top center;
+    animation: armSwayRight 2s ease-in-out infinite;
+}
+
+.couple-dating .boy-adult .left-arm,
+.couple-engaged .boy-adult .left-arm {
+    animation: armHugLeft 3s ease-in-out infinite;
+}
+
+.couple-dating .boy-adult .right-arm,
+.couple-engaged .boy-adult .right-arm {
+    animation: armHugRight 3s ease-in-out infinite;
+}
+
+.couple-dating .girl-adult .left-arm,
+.couple-engaged .girl-adult .left-arm {
+    animation: armHugLeft 3s ease-in-out infinite 0.15s;
+}
+
+.couple-dating .girl-adult .right-arm,
+.couple-engaged .girl-adult .right-arm {
+    animation: armHugRight 3s ease-in-out infinite 0.15s;
+}
+
+@keyframes armSwayLeft {
+    0%, 100% {
+        transform: rotate(-20deg);
+    }
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes armSwayRight {
+    0%, 100% {
+        transform: rotate(20deg);
+    }
+    50% {
+        transform: rotate(-10deg);
+    }
+}
+
+@keyframes armHugLeft {
+    0%, 100% {
+        transform: rotate(-45deg) translateX(5px);
+    }
+    50% {
+        transform: rotate(-15deg) translateX(10px);
+    }
+}
+
+@keyframes armHugRight {
+    0%, 100% {
+        transform: rotate(45deg) translateX(-5px);
+    }
+    50% {
+        transform: rotate(15deg) translateX(-10px);
+    }
+}
+
+/* Synchronized Movement */
+.couple-dating .characters,
+.couple-engaged .characters {
+    animation: coupleTogether 4s ease-in-out infinite, coupleSway 5s ease-in-out infinite;
+}
+
+@keyframes coupleSway {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-5px) rotate(-1deg);
+    }
+    50% {
+        transform: translateX(0) rotate(0deg);
+    }
+    75% {
+        transform: translateX(5px) rotate(1deg);
+    }
+}
+
+/* Body Movement Enhancement */
+.couple-love .character-body {
+    animation: bodyMove 3s ease-in-out infinite;
+}
+
+@keyframes bodyMove {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(-3px) rotate(-2deg);
+    }
+    50% {
+        transform: translateX(0) rotate(0deg);
+    }
+    75% {
+        transform: translateX(3px) rotate(2deg);
+    }
+}
+
+/* Music Player */
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.music-toggle {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 15px 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.music-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.music-toggle.playing {
+    background: rgba(255, 107, 157, 0.3);
+    border-color: rgba(255, 107, 157, 0.5);
+    animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(255, 107, 157, 0.6);
+    }
+}
+
+.music-icon {
+    font-size: 24px;
+    animation: musicNote 2s ease-in-out infinite;
+}
+
+.music-toggle.playing .music-icon {
+    animation: musicNote 0.5s ease-in-out infinite;
+}
+
+@keyframes musicNote {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(15deg);
+    }
+}
+
+.music-text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+audio {
+    display: none;
+}
+
+/* Responsive Music Player */
+@media (max-width: 768px) {
+    .music-player {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .music-toggle {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .music-icon {
+        font-size: 20px;
+    }
+}
+
+/* Hearts between couple */
+.love-hearts {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.love-heart {
+    position: absolute;
+    font-size: 20px;
+    color: #ff6b9d;
+    animation: heartFloat 2s ease-in-out infinite;
+    opacity: 0;
+}
+
+.love-heart:nth-child(1) {
+    animation-delay: 0s;
+    left: -15px;
+    top: -10px;
+}
+
+.love-heart:nth-child(2) {
+    animation-delay: 0.5s;
+    left: 0;
+    top: -20px;
+}
+
+.love-heart:nth-child(3) {
+    animation-delay: 1s;
+    left: 15px;
+    top: -10px;
+}
+
+@keyframes heartFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.5);
+    }
+}
+
+/* Romantic Glow Effect */
+.couple-dating .character::before,
+.couple-engaged .character::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255,107,157,0.3) 0%, rgba(255,107,157,0) 70%);
+    border-radius: 50%;
+    animation: romanticGlow 3s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.couple-engaged .character::before {
+    background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, rgba(255,215,0,0) 70%);
+}
+
+@keyframes romanticGlow {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Connection Line between Couple */
+.couple-dating .characters::after,
+.couple-engaged .characters::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff6b9d, transparent);
+    animation: connectionGrow 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes connectionGrow {
+    0%, 100% {
+        width: 0;
+        opacity: 0;
+    }
+    50% {
+        width: 60px;
+        opacity: 0.6;
+    }
+}
+
+.couple-engaged .characters::after {
+    background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+.character {
+    position: relative;
+    animation: float 3s ease-in-out infinite;
+}
+
+.character:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Character Styles */
+.character-head {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ffdbac;
+    margin: 0 auto;
+    position: relative;
+}
+
+.boy-child .character-head,
+.boy-teen .character-head,
+.boy-adult .character-head {
+    background: #ffdbac;
+}
+
+.girl-child .character-head,
+.girl-teen .character-head,
+.girl-adult .character-head {
+    background: #ffdbac;
+}
+
+.character-body {
+    width: 50px;
+    height: 80px;
+    margin: 10px auto 0;
+    border-radius: 10px 10px 0 0;
+}
+
+.boy-child .character-body,
+.boy-teen .character-body,
+.boy-adult .character-body {
+    background: #4a90e2;
+}
+
+.girl-child .character-body,
+.girl-teen .character-body,
+.girl-adult .character-body {
+    background: #ff6b9d;
+}
+
+/* Size variations for different stages */
+.boy-child, .girl-child {
+    transform: scale(0.7);
+}
+
+.boy-teen, .girl-teen {
+    transform: scale(0.85);
+}
+
+.boy-adult, .girl-adult {
+    transform: scale(1);
+}
+
+.ring {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #ffd700;
+    border-radius: 50%;
+    top: -5px;
+    right: -5px;
+    background: #ffd700;
+    box-shadow: 0 0 10px rgba(255,215,0,0.5);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.8; }
+}
+
+.story-text {
+    flex: 1;
+    padding: 20px;
+    color: white;
+    text-align: center;
+}
+
+.story-text h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.story-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Wedding Details */
+.wedding-details {
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.details-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.date-box {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 50px;
+    margin: 40px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.date-number {
+    font-size: 6rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+}
+
+.date-month {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.date-year {
+    font-size: 2rem;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.wedding-quote {
+    font-size: 1.3rem;
+    font-style: italic;
+    margin: 40px 0;
+    padding: 30px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.celebration-text {
+    font-size: 1.2rem;
+    margin-top: 30px;
+    opacity: 0.95;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+    background: rgba(0,0,0,0.2);
+}
+
+.hearts {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.heart-icon {
+    margin: 0 10px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.heart-icon:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.heart-icon:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.footer p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .story-content {
+        flex-direction: column !important;
+        gap: 30px;
+    }
+    
+    .story-timeline::before {
+        left: 30px;
+    }
+    
+    .story-stage {
+        padding-left: 60px;
+    }
+    
+    .date-number {
+        font-size: 4rem;
+    }
+    
+    .date-month {
+        font-size: 1.8rem;
+    }
+    
+    .characters {
+        gap: 20px;
+    }
+}
+
